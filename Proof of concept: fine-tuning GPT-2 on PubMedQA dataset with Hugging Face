@@ -1,0 +1,101 @@
+# Fine-tuning a GPT-2 model on PubMedQA dataset for scientific text generation
+
+This mini-project demonstrates fine-tuning of a pre-trained GPT-2 language model on a subset of the PubMedQA dataset, using the Hugging Face `transformers` library. The objective is to explore domain adaptation for language models in the biomedical and scientific fields, focusing on text generation related to chemistry and computational science.
+
+Through this small-scale proof of concept:
+- Dataset handling and preprocessing (`datasets`, `pandas`)
+- Tokenization and data collation for causal language modeling
+- Training and fine-tuning using Hugging Face’s `Trainer` API
+- Evaluation and inference with a domain-specific prompt
+
+While limited in scale (100 training examples for demonstration purposes), this project illustrates the core steps of a typical LLM fine-tuning pipeline and serves as a foundation for future larger-scale experiments and industrial applications.
+
+## Tools and libraries
+- Python
+- Hugging Face `transformers`
+- Hugging Face `datasets`
+- Google Colab environment (GPU acceleration)
+
+---
+
+# --- STEP 1: Install required libraries (run after restarting runtime!) ---
+!pip install -U "fsspec<2024.6" datasets
+!pip install -U "transformers>=4.40.0"
+
+# --- STEP 2: Confirm transformers version ---
+import transformers
+print("Transformers version:", transformers.__version__)
+
+# --- STEP 3: Import libraries ---
+from datasets import load_dataset
+from transformers import (
+    AutoModelForCausalLM,
+    AutoTokenizer,
+    Trainer,
+    TrainingArguments,
+    DataCollatorForLanguageModeling
+)
+
+# --- STEP 4: Load dataset ---
+dataset = load_dataset("pubmed_qa", "pqa_labeled")
+small_dataset = dataset["train"].select(range(1000))  # Use first 100 examples
+
+# --- STEP 5: Load model and tokenizer ---
+model_name = "distilgpt2"
+model = AutoModelForCausalLM.from_pretrained(model_name)
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+tokenizer.pad_token = tokenizer.eos_token  # Fix padding token issue
+
+# --- STEP 6: Preprocess dataset ---
+def tokenize_function(examples):
+    contexts = []
+    for ctx in examples["context"]:
+        if isinstance(ctx, list):
+            contexts.append(" ".join(ctx))
+        elif isinstance(ctx, str):
+            contexts.append(ctx)
+        else:
+            contexts.append("")
+    return tokenizer(contexts, truncation=True, padding="max_length", max_length=128)
+
+tokenized_dataset = small_dataset.map(tokenize_function, batched=True)
+
+# --- STEP 7: Prepare data collator ---
+data_collator = DataCollatorForLanguageModeling(
+    tokenizer=tokenizer,
+    mlm=False,
+)
+
+# --- STEP 8: Define training arguments ---
+training_args = TrainingArguments(
+    output_dir="./results",
+    # evaluation_strategy="epoch",  # COMMENT OUT or REMOVE
+    logging_steps=10,  # Add this line as replacement
+    learning_rate=2e-5,
+    per_device_train_batch_size=4,
+    num_train_epochs=1,
+    weight_decay=0.01,
+    save_total_limit=1
+)
+
+# Disable W&B logging
+import os
+os.environ["WANDB_DISABLED"] = "true"
+
+# --- STEP 9: Initialize Trainer ---
+trainer = Trainer(
+    model=model,
+    args=training_args,
+    train_dataset=tokenized_dataset,
+    data_collator=data_collator,
+    tokenizer=tokenizer
+)
+
+# --- STEP 10: Train the model ---
+trainer.train()
+
+# --- STEP 11: Inference example ---
+input_text = "What is the HOMO energy?"
+inputs = tokenizer(input_text, return_tensors="pt")
+outputs = model.generate(**inputs, max_length=50)
+print(tokenizer.decode(outputs[0]))
