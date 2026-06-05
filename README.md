@@ -1,2 +1,2 @@
 - 👋 Hi, I’m @ManzanillaB
-- 👀 I’m Computational Chemistry
+- 👀 I’m Computational Chemist
