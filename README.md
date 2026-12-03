@@ -1,4 +1,4 @@
-![Brenda Manzanilla — Scientific Portfolio](banner.png)<div align="center">
+![Brenda Manzanilla — Scientific Portfolio](Ciencia molecular y tecnología avanzada.png)<div align="center">
 
 # Brenda Manzanilla
 
