@@ -8,13 +8,32 @@
 
 *Connecting molecular science with computational innovation*
 
-![Python](https://img.shields.io/badge/Python-38556c?style=flat-square&logo=python&logoColor=white) ![Quantum chemistry](https://img.shields.io/badge/Quantum%20Chemistry-645984?style=flat-square) ![Scientific software](https://img.shields.io/badge/Scientific%20Software-387b79?style=flat-square)
+![Python](https://img.shields.io/badge/Python-Scientific%20Programming-355C7D?style=for-the-badge)
+![Quantum Chemistry](https://img.shields.io/badge/Quantum-Chemistry-6C5B7B?style=for-the-badge)
+![Scientific Software](https://img.shields.io/badge/Scientific-Software-3B8686?style=for-the-badge)
+
+[![ORCID](https://img.shields.io/badge/ORCID-0000--0001--5955--6079-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0000-0001-5955-6079)
+[![GitHub](https://img.shields.io/badge/GitHub-ManzanillaB-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/ManzanillaB)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Add%20profile-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](#)
+[![Google Scholar](https://img.shields.io/badge/Google%20Scholar-Add%20profile-4285F4?style=flat-square&logo=googlescholar&logoColor=white)](#)
 
 </div>
+
+---
 
 ## About me
 
 I am a computational and theoretical chemist with a PhD in Chemistry, combining molecular science, scientific programming and computational methodologies to solve complex research problems. My interests span fundamental chemistry, industrial applications, scientific software development and emerging AI-driven approaches to chemical and biological research.
+
+---
+
+## Quick navigation
+
+- [Research interests](#research-interests)
+- [Technical expertise](#technical-expertise)
+- [Scientific projects & contributions](#scientific-projects--contributions)
+
+---
 
 ## Research interests
 
