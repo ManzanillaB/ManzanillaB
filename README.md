@@ -13,7 +13,7 @@
 ![Scientific Software](https://img.shields.io/badge/Scientific-Software-3B8686?style=for-the-badge)
 
 [![ORCID](https://img.shields.io/badge/ORCID-Researcher%20ID-387B79?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0000-0001-5955-6079)
-[![GitHub](https://img.shields.io/badge/GitHub-ManzanillaB-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/ManzanillaB)
+[![GitHub](https://img.shields.io/badge/GitHub-ManzanillaB-142638?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ManzanillaB)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Professional%20Profile-38556C?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/brenda-manvi/)
 [![Google Scholar](https://img.shields.io/badge/Google%20Scholar-Publications-645984?style=for-the-badge&logo=googlescholar&logoColor=white)](https://scholar.google.es/citations?user=EkjIPzIAAAAJ&hl=es)
 
